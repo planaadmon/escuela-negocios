@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmpresaClara — Escuela de Negocios para Micro Empresarios</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #1a3c5e;
+      --accent:  #f4a225;
+      --green:   #2a9d5c;
+      --light:   #f7f9fc;
+      --text:    #1e2b38;
+      --muted:   #6b7a8d;
+      --radius:  12px;
+      --shadow:  0 4px 24px rgba(26,60,94,.10);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: #fff; line-height: 1.65; }
+
+    /* ── Navbar ── */
+    nav {
+      position: sticky; top: 0; z-index: 999;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 64px;
+    }
+    .nav-logo { color: #fff; font-size: 1.35rem; font-weight: 700; text-decoration: none; letter-spacing: -.5px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,.82); text-decoration: none; font-size: .93rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: var(--primary) !important;
+      font-weight: 700; padding: 8px 20px; border-radius: 30px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 60%, #2563a8 100%);
+      color: #fff; padding: 90px 40px 80px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; flex-direction: column; gap: 20px;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(244,162,37,.18);
+      border: 1px solid var(--accent); color: var(--accent);
+      font-size: .8rem; font-weight: 700; letter-spacing: 1px;
+      padding: 5px 16px; border-radius: 30px; text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); max-width: 720px; line-height: 1.2; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.1rem; opacity: .85; max-width: 560px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      font-weight: 700; padding: 14px 32px; border-radius: 30px;
+      text-decoration: none; font-size: 1rem; transition: transform .18s, box-shadow .18s;
+      box-shadow: 0 4px 16px rgba(244,162,37,.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,162,37,.5); }
+    .btn-secondary {
+      background: transparent; color: #fff;
+      font-weight: 600; padding: 14px 28px; border-radius: 30px;
+      text-decoration: none; font-size: 1rem; border: 2px solid rgba(255,255,255,.5);
+      transition: border-color .2s;
+    }
+    .btn-secondary:hover { border-color: #fff; }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      background: var(--light); border-bottom: 1px solid #e4e9f0;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+    }
+    .stat-item {
+      padding: 22px 48px; text-align: center; border-right: 1px solid #e4e9f0;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+    /* ── Section wrapper ── */
+    section { padding: 72px 40px; }
+    .section-inner { max-width: 1080px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; font-size: .78rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h2.section-title { font-size: clamp(1.5rem, 2.8vw, 2.1rem); color: var(--primary); margin-bottom: 14px; }
+    p.section-sub { color: var(--muted); max-width: 560px; font-size: 1rem; margin-bottom: 44px; }
+
+    /* ── Why ── */
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+    .why-card {
+      background: var(--light); border-radius: var(--radius);
+      padding: 28px 24px; border-left: 4px solid var(--accent);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .why-icon { font-size: 2rem; margin-bottom: 12px; }
+    .why-card h3 { font-size: 1rem; color: var(--primary); margin-bottom: 6px; }
+    .why-card p { font-size: .9rem; color: var(--muted); }
+
+    /* ── Modules ── */
+    #modulos { background: var(--light); }
+    .modules-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+    .tab-btn {
+      padding: 9px 22px; border-radius: 30px; border: 2px solid #dce3ed;
+      background: #fff; color: var(--muted); font-size: .9rem; font-weight: 600;
+      cursor: pointer; transition: all .2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .module-card {
+      background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; margin-bottom: 20px;
+    }
+    .module-header {
+      background: var(--primary); color: #fff;
+      padding: 18px 28px; display: flex; align-items: center; gap: 14px;
+      cursor: pointer; user-select: none;
+    }
+    .module-num {
+      background: var(--accent); color: var(--primary);
+      font-weight: 800; font-size: .85rem; border-radius: 50%;
+      width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .module-header h3 { font-size: 1rem; flex: 1; }
+    .module-arrow { font-size: 1.1rem; transition: transform .25s; }
+    .module-card.open .module-arrow { transform: rotate(180deg); }
+    .module-body { padding: 0 28px; max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .25s; }
+    .module-card.open .module-body { max-height: 600px; padding: 22px 28px; }
+    .lesson-list { list-style: none; display: grid; gap: 10px; }
+    .lesson-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 16px; background: var(--light); border-radius: 8px;
+    }
+    .lesson-icon { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+    .lesson-item strong { display: block; font-size: .93rem; color: var(--primary); }
+    .lesson-item span { font-size: .83rem; color: var(--muted); }
+    .lesson-duration {
+      margin-left: auto; font-size: .78rem; color: var(--muted);
+      background: #e8ecf2; padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* ── Tools / Herramientas ── */
+    #herramientas { background: #fff; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .tool-card {
+      border: 2px solid #e4e9f0; border-radius: var(--radius);
+      padding: 28px 24px; transition: border-color .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .tool-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+    .tool-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 4px; background: var(--accent);
+    }
+    .tool-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .tool-emoji { font-size: 1.8rem; }
+    .tool-card h3 { font-size: 1rem; color: var(--primary); }
+    .tool-card p { font-size: .88rem; color: var(--muted); margin-bottom: 14px; }
+    .tool-download {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--primary); font-size: .85rem; font-weight: 700;
+      border: 2px solid var(--primary); padding: 7px 16px; border-radius: 20px;
+      text-decoration: none; transition: background .2s, color .2s;
+    }
+    .tool-download:hover { background: var(--primary); color: #fff; }
+
+    /* ── Glosario ── */
+    #glosario { background: var(--light); }
+    .glossary-search-wrap { position: relative; max-width: 420px; margin-bottom: 32px; }
+    .glossary-search {
+      width: 100%; padding: 12px 16px 12px 44px;
+      border: 2px solid #dce3ed; border-radius: 30px;
+      font-size: .95rem; outline: none; transition: border-color .2s;
+    }
+    .glossary-search:focus { border-color: var(--primary); }
+    .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .glossary-item {
+      background: #fff; border-radius: 10px; padding: 18px 20px;
+      border-left: 4px solid var(--green); box-shadow: 0 2px 8px rgba(0,0,0,.05);
+      transition: transform .15s;
+    }
+    .glossary-item:hover { transform: translateY(-2px); }
+    .glossary-item.hidden { display: none; }
+    .glossary-term { font-weight: 700; color: var(--primary); font-size: .97rem; margin-bottom: 4px; }
+    .glossary-def { font-size: .86rem; color: var(--muted); }
+
+    /* ── Testimonios ── */
+    #testimonios { background: var(--primary); color: #fff; }
+    #testimonios .section-title { color: #fff; }
+    #testimonios p.section-sub { color: rgba(255,255,255,.7); }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .testi-card {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius); padding: 28px 24px;
+    }
+    .stars { color: var(--accent); font-size: 1rem; margin-bottom: 12px; }
+    .testi-text { font-size: .93rem; opacity: .9; font-style: italic; margin-bottom: 18px; line-height: 1.7; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; background: rgba(255,255,255,.15);
+    }
+    .testi-name { font-weight: 700; font-size: .9rem; }
+    .testi-biz { font-size: .8rem; opacity: .65; }
+
+    /* ── CTA Final ── */
+    .cta-section {
+      background: linear-gradient(135deg, #f4a225 0%, #e8921a 100%);
+      text-align: center; padding: 80px 40px;
+    }
+    .cta-section h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--primary); margin-bottom: 12px; }
+    .cta-section p { color: rgba(26,60,94,.75); max-width: 500px; margin: 0 auto 30px; }
+    .btn-dark {
+      background: var(--primary); color: #fff;
+      font-weight: 700; padding: 15px 36px; border-radius: 30px;
+      text-decoration: none; font-size: 1rem; display: inline-block;
+      transition: transform .18s, box-shadow .18s;
+      box-shadow: 0 4px 16px rgba(26,60,94,.3);
+    }
+    .btn-dark:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(26,60,94,.4); }
+
+    /* ── Footer ── */
+    footer {
+      background: #0f2236; color: rgba(255,255,255,.55);
+      text-align: center; padding: 28px 40px; font-size: .85rem;
+    }
+    footer strong { color: rgba(255,255,255,.85); }
+
+    /* ── Progress bar ── */
+    .progress-wrap { margin-top: 32px; }
+    .prog-label { display: flex; justify-content: space-between; font-size: .83rem; margin-bottom: 6px; }
+    .prog-label span:first-child { font-weight: 600; color: var(--primary); }
+    .prog-label span:last-child { color: var(--muted); }
+    .prog-bar { height: 8px; background: #e4e9f0; border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+    .prog-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--green), #3dbe78); transition: width 1s ease; }
+
+    /* ── Responsive ── */
+    @media (max-width: 660px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 52px 20px; }
+      .stat-item { padding: 18px 24px; }
+      .hero { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#"><span>Empresa</span>Clara</a>
+  <ul class="nav-links">
+    <li><a href="#por-que">¿Por qué?</a></li>
+    <li><a href="#modulos">Módulos</a></li>
+    <li><a href="#herramientas">Herramientas</a></li>
+    <li><a href="#glosario">Glosario</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a class="nav-cta" href="#inscribete">Inscribirme</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">🎓 Escuela de Negocios en Línea</div>
+  <h1>Administra tu negocio con <span>claridad y control</span></h1>
+  <p>Aprende a manejar tu flujo de efectivo, organizar tus operaciones y tomar mejores decisiones — sin ser contador ni experto.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#modulos">Ver los módulos</a>
+    <a class="btn-secondary" href="#por-que">Saber más</a>
+  </div>
+</header>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Módulos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">30+</div>
+    <div class="stat-label">Lecciones</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Áreas clave</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Práctico</div>
+  </div>
+</div>
+
+<!-- POR QUÉ -->
+<section id="por-que">
+  <div class="section-inner">
+    <span class="section-tag">El problema</span>
+    <h2 class="section-title">¿Te identificas con alguna de estas situaciones?</h2>
+    <p class="section-sub">Miles de micro empresarios enfrentan estos retos todos los días. EmpresaClara los convierte en fortalezas.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">😰</div>
+        <h3>"No sé si mi negocio está ganando o perdiendo"</h3>
+        <p>Vendes todos los días pero al final del mes no queda dinero. Te enseñamos a leer tu flujo real.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📦</div>
+        <h3>"Pierdo producto sin saber cómo"</h3>
+        <p>Sin un control básico de inventario, las mermas y robos pasan desapercibidos. Ponemos orden.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤯</div>
+        <h3>"Todo depende de mí, no puedo descansar"</h3>
+        <p>Cuando no hay procesos documentados, el negocio eres tú. Te mostramos cómo sistematizar.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💸</div>
+        <h3>"Mezclo el dinero del negocio con el personal"</h3>
+        <p>Es uno de los errores más comunes y costosos. Aprende a separar finanzas desde el primer día.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section id="modulos">
+  <div class="section-inner">
+    <span class="section-tag">Contenido del curso</span>
+    <h2 class="section-title">Lo que vas a aprender</h2>
+    <p class="section-sub">Dos bloques temáticos, seis módulos y más de 30 lecciones completamente prácticas.</p>
+
+    <div class="modules-tabs">
+      <button class="tab-btn active" onclick="switchTab('finanzas', this)">💰 Flujo de Efectivo y Finanzas</button>
+      <button class="tab-btn" onclick="switchTab('admin', this)">📋 Administración y Organización</button>
+    </div>
+
+    <!-- BLOQUE 1: FINANZAS -->
+    <div class="tab-content active" id="tab-finanzas">
+
+      <div class="module-card" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-num">1</div>
+          <h3>Fundamentos del dinero en tu negocio</h3>
+          <span class="module-arrow">▼</span>
+        </div>
+        <div class="module-body">
+          <ul class="lesson-list">
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>La diferencia entre ventas, ingresos y utilidad</strong>
+                <span>Entiende por qué vender mucho no significa ganar mucho</span>
+              </div>
+              <span class="lesson-duration">12 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>¿Cuánto necesita tu negocio para sobrevivir?</strong>
+                <span>Calcula tu punto de equilibrio sin fórmulas complicadas</span>
+              </div>
+              <span class="lesson-duration">15 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Separa el dinero del negocio del dinero personal</strong>
+                <span>El paso #1 que todo micro empresario debe dar hoy</span>
+              </div>
+              <span class="lesson-duration">10 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">📝</span>
+              <div>
+                <strong>Ejercicio: Diagnóstico financiero inicial</strong>
+                <span>Plantilla incluida — llénala en 20 minutos</span>
+              </div>
+              <span class="lesson-duration">20 min</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module-card" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-num">2</div>
+          <h3>Control y proyección del flujo de efectivo</h3>
+          <span class="module-arrow">▼</span>
+        </div>
+        <div class="module-body">
+          <ul class="lesson-list">
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Qué es el flujo de efectivo y por qué es tu mejor aliado</strong>
+                <span>Diferencia entre flujo y utilidad contable</span>
+              </div>
+              <span class="lesson-duration">14 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Cómo llevar un registro de entradas y salidas</strong>
+                <span>Sistema simple en papel, Excel o app gratuita</span>
+              </div>
+              <span class="lesson-duration">18 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Proyecta tu flujo a 4 semanas</strong>
+                <span>Anticipa meses difíciles y evita sorpresas</span>
+              </div>
+              <span class="lesson-duration">20 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Cómo cobrar a tiempo: políticas y estrategias</strong>
+                <span>Facturación, plazos y manejo de clientes morosos</span>
+              </div>
+              <span class="lesson-duration">16 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">📝</span>
+              <div>
+                <strong>Ejercicio: Tu flujo de efectivo semanal</strong>
+                <span>Plantilla lista para usar — descargable</span>
+              </div>
+              <span class="lesson-duration">25 min</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module-card" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-num">3</div>
+          <h3>Costos, precios y rentabilidad</h3>
+          <span class="module-arrow">▼</span>
+        </div>
+        <div class="module-body">
+          <ul class="lesson-list">
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Costos fijos vs. costos variables</strong>
+                <span>Identifica cada gasto de tu negocio correctamente</span>
+              </div>
+              <span class="lesson-duration">13 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Cómo poner precio a tus productos o servicios</strong>
+                <span>Método paso a paso para no vender a pérdida</span>
+              </div>
+              <span class="lesson-duration">22 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Margen de ganancia: ¿cuánto te está dejando cada venta?</strong>
+                <span>Calcula el margen real por producto o servicio</span>
+              </div>
+              <span class="lesson-duration">17 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">📝</span>
+              <div>
+                <strong>Proyecto: Analiza tus 5 productos/servicios principales</strong>
+                <span>¿Cuáles te convienen y cuáles te están costando?</span>
+              </div>
+              <span class="lesson-duration">30 min</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Progreso del bloque -->
+      <div class="progress-wrap">
+        <div class="prog-label"><span>Tu avance en Finanzas</span><span>0 de 3 módulos completados</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 2: ADMINISTRACIÓN -->
+    <div class="tab-content" id="tab-admin">
+
+      <div class="module-card" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-num">4</div>
+          <h3>Organización básica de tu negocio</h3>
+          <span class="module-arrow">▼</span>
+        </div>
+        <div class="module-body">
+          <ul class="lesson-list">
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Las 4 áreas de todo negocio y por qué importan</strong>
+                <span>Operaciones, finanzas, ventas y personas — ninguna puede faltar</span>
+              </div>
+              <span class="lesson-duration">11 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Crea tu primera estructura organizacional</strong>
+                <span>Aunque seas tú solo, necesitas roles definidos</span>
+              </div>
+              <span class="lesson-duration">14 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Objetivos semanales, mensuales y trimestrales</strong>
+                <span>Cómo fijar metas realistas y medirlas</span>
+              </div>
+              <span class="lesson-duration">16 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">📝</span>
+              <div>
+                <strong>Ejercicio: Mapa de tu negocio actual</strong>
+                <span>Identifica brechas y prioridades de mejora</span>
+              </div>
+              <span class="lesson-duration">20 min</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module-card" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-num">5</div>
+          <h3>Procesos y control de inventario</h3>
+          <span class="module-arrow">▼</span>
+        </div>
+        <div class="module-body">
+          <ul class="lesson-list">
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>¿Qué es un proceso y para qué sirve?</strong>
+                <span>De caos a rutinas que funcionan solas</span>
+              </div>
+              <span class="lesson-duration">12 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Cómo documentar los procesos de tu negocio</strong>
+                <span>Checklists y guías simples que cualquiera puede seguir</span>
+              </div>
+              <span class="lesson-duration">18 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Control de inventario: entradas, salidas y stock mínimo</strong>
+                <span>Nunca más te quedes sin producto o con exceso de stock</span>
+              </div>
+              <span class="lesson-duration">20 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Herramientas gratuitas para gestionar tu inventario</strong>
+                <span>Excel, Google Sheets y apps sin costo</span>
+              </div>
+              <span class="lesson-duration">14 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">📝</span>
+              <div>
+                <strong>Proyecto: Escribe el proceso de tu venta más frecuente</strong>
+                <span>Del primer contacto al cobro — paso a paso</span>
+              </div>
+              <span class="lesson-duration">25 min</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module-card" onclick="toggleModule(this)">
+        <div class="module-header">
+          <div class="module-num">6</div>
+          <h3>Indicadores clave: mide lo que importa</h3>
+          <span class="module-arrow">▼</span>
+        </div>
+        <div class="module-body">
+          <ul class="lesson-list">
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Los 5 indicadores que todo micro empresario debe conocer</strong>
+                <span>Ventas diarias, rotación, morosidad, margen y cobertura</span>
+              </div>
+              <span class="lesson-duration">15 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Crea tu tablero de control semanal</strong>
+                <span>Una hoja, 5 números, 10 minutos por semana</span>
+              </div>
+              <span class="lesson-duration">18 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">▶️</span>
+              <div>
+                <strong>Cómo interpretar tus números y tomar decisiones</strong>
+                <span>De los datos a la acción concreta</span>
+              </div>
+              <span class="lesson-duration">20 min</span>
+            </li>
+            <li class="lesson-item">
+              <span class="lesson-icon">🏆</span>
+              <div>
+                <strong>Proyecto Final: Tu Plan de Mejora a 90 días</strong>
+                <span>Aplica todo lo aprendido a tu negocio real</span>
+              </div>
+              <span class="lesson-duration">45 min</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="prog-label"><span>Tu avance en Administración</span><span>0 de 3 módulos completados</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section id="herramientas">
+  <div class="section-inner">
+    <span class="section-tag">Recursos descargables</span>
+    <h2 class="section-title">Herramientas listas para usar</h2>
+    <p class="section-sub">Cada módulo incluye plantillas y guías que puedes aplicar en tu negocio el mismo día.</p>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-top">
+          <span class="tool-emoji">📊</span>
+          <h3>Registro de Flujo Semanal</h3>
+        </div>
+        <p>Tabla de ingresos y egresos diarios con resumen automático y semáforo de liquidez.</p>
+        <a class="tool-download" href="#">⬇ Descargar Excel</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-top">
+          <span class="tool-emoji">💲</span>
+          <h3>Calculadora de Punto de Equilibrio</h3>
+        </div>
+        <p>Ingresa tus costos fijos y variables y descubre cuánto necesitas vender para no perder.</p>
+        <a class="tool-download" href="#">⬇ Descargar Excel</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-top">
+          <span class="tool-emoji">🏷️</span>
+          <h3>Calculadora de Precio de Venta</h3>
+        </div>
+        <p>Define el precio correcto de cada producto o servicio incluyendo todos tus costos y margen deseado.</p>
+        <a class="tool-download" href="#">⬇ Descargar Excel</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-top">
+          <span class="tool-emoji">📦</span>
+          <h3>Control de Inventario Básico</h3>
+        </div>
+        <p>Registro de entradas, salidas, stock mínimo y alertas de reposición. Sin complicaciones.</p>
+        <a class="tool-download" href="#">⬇ Descargar Excel</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-top">
+          <span class="tool-emoji">📋</span>
+          <h3>Checklist de Procesos Clave</h3>
+        </div>
+        <p>Plantilla para documentar apertura, cierre, atención al cliente y otros procesos diarios.</p>
+        <a class="tool-download" href="#">⬇ Descargar PDF</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-top">
+          <span class="tool-emoji">📈</span>
+          <h3>Tablero de Indicadores Semanales</h3>
+        </div>
+        <p>5 métricas clave en una sola hoja. Llénalo en 10 minutos cada lunes y toma mejores decisiones.</p>
+        <a class="tool-download" href="#">⬇ Descargar Excel</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSARIO -->
+<section id="glosario">
+  <div class="section-inner">
+    <span class="section-tag">Glosario</span>
+    <h2 class="section-title">Términos que vas a dominar</h2>
+    <p class="section-sub">Sin tecnicismos innecesarios — solo lo que necesitas saber explicado en lenguaje simple.</p>
+    <div class="glossary-search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="glossary-search" id="glossSearch" type="text" placeholder="Busca un término..." oninput="filterGloss()" />
+    </div>
+    <div class="glossary-grid" id="glossaryGrid">
+      <div class="glossary-item" data-term="flujo de efectivo">
+        <div class="glossary-term">Flujo de efectivo</div>
+        <div class="glossary-def">El movimiento real del dinero que entra y sale de tu negocio en un periodo. Es distinto a la utilidad contable.</div>
+      </div>
+      <div class="glossary-item" data-term="punto de equilibrio">
+        <div class="glossary-term">Punto de equilibrio</div>
+        <div class="glossary-def">El nivel mínimo de ventas necesario para cubrir todos tus costos sin ganar ni perder dinero.</div>
+      </div>
+      <div class="glossary-item" data-term="costo fijo">
+        <div class="glossary-term">Costo fijo</div>
+        <div class="glossary-def">Gasto que pagas siempre, vendas o no vendas. Ejemplo: renta, sueldos, servicios básicos.</div>
+      </div>
+      <div class="glossary-item" data-term="costo variable">
+        <div class="glossary-term">Costo variable</div>
+        <div class="glossary-def">Gasto que aumenta o disminuye según cuánto produces o vendes. Ejemplo: materia prima, comisiones.</div>
+      </div>
+      <div class="glossary-item" data-term="margen de ganancia">
+        <div class="glossary-term">Margen de ganancia</div>
+        <div class="glossary-def">Porcentaje de cada venta que queda como utilidad después de cubrir todos los costos del producto o servicio.</div>
+      </div>
+      <div class="glossary-item" data-term="capital de trabajo">
+        <div class="glossary-term">Capital de trabajo</div>
+        <div class="glossary-def">Dinero disponible para operar el negocio en el día a día: pagar proveedores, sueldos y gastos corrientes.</div>
+      </div>
+      <div class="glossary-item" data-term="inventario rotacion">
+        <div class="glossary-term">Rotación de inventario</div>
+        <div class="glossary-def">Cuántas veces al mes o al año vendes y repones tu inventario completo. Mayor rotación = mejor liquidez.</div>
+      </div>
+      <div class="glossary-item" data-term="liquidez">
+        <div class="glossary-term">Liquidez</div>
+        <div class="glossary-def">Capacidad de tu negocio para pagar sus obligaciones inmediatas con el dinero disponible en caja o banco.</div>
+      </div>
+      <div class="glossary-item" data-term="cuentas por cobrar">
+        <div class="glossary-term">Cuentas por cobrar</div>
+        <div class="glossary-def">Dinero que tus clientes te deben por ventas ya realizadas pero todavía no pagadas.</div>
+      </div>
+      <div class="glossary-item" data-term="cuentas por pagar">
+        <div class="glossary-term">Cuentas por pagar</div>
+        <div class="glossary-def">Deudas que tienes con proveedores o acreedores por compras ya recibidas pero aún sin pagar.</div>
+      </div>
+      <div class="glossary-item" data-term="indicador kpi">
+        <div class="glossary-term">Indicador (KPI)</div>
+        <div class="glossary-def">Métrica que mides regularmente para saber si tu negocio va bien o mal en un área específica.</div>
+      </div>
+      <div class="glossary-item" data-term="proceso operativo">
+        <div class="glossary-term">Proceso operativo</div>
+        <div class="glossary-def">Secuencia de pasos documentados que tu equipo sigue para realizar una tarea de forma consistente y eficiente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="section-inner">
+    <span class="section-tag">Historias reales</span>
+    <h2 class="section-title">Lo que dicen otros micro empresarios</h2>
+    <p class="section-sub">Personas como tú que tomaron el control de sus negocios.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Llevaba 6 años con mi taquería y nunca supe exactamente cuánto ganaba. Con el módulo de flujo de efectivo lo entendí en una semana. Ahora sé exactamente qué entra y qué sale cada día."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div>
+            <div class="testi-name">María G.</div>
+            <div class="testi-biz">Taquería "El Buen Sabor" · CDMX</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Tenía una pequeña ferretería y siempre se me perdía mercancía. El módulo de inventario me abrió los ojos. Implementé el control básico y en el primer mes detecté una merma del 8%."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👨</div>
+          <div>
+            <div class="testi-name">Roberto M.</div>
+            <div class="testi-biz">Ferretería "El Tornillo" · Guadalajara</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Me enseñaron a calcular el precio de mis productos de verdad. Estaba cobrando de más en unas cosas y perdiendo en otras sin saberlo. Ahora tengo un margen claro en cada servicio."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div>
+            <div class="testi-name">Laura P.</div>
+            <div class="testi-biz">Estética "Bella Imagen" · Monterrey</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="inscribete">
+  <h2>Empieza hoy — tu negocio no puede esperar</h2>
+  <p>Accede a los 6 módulos, las plantillas descargables y el glosario completo. Sin conocimientos previos requeridos.</p>
+  <a class="btn-dark" href="#">Inscribirme ahora — es gratis</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>EmpresaClara</strong> · Escuela de Negocios para Micro Empresarios · 2024</p>
+  <p style="margin-top:6px">Hecho con ❤️ para emprendedores que trabajan duro y merecen herramientas claras.</p>
+</footer>
+
+<script>
+  // ── Tab switcher ──
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── Accordion ──
+  function toggleModule(card) {
+    const isOpen = card.classList.contains('open');
+    // Close all in same tab
+    card.closest('.tab-content').querySelectorAll('.module-card').forEach(c => c.classList.remove('open'));
+    if (!isOpen) card.classList.add('open');
+  }
+
+  // ── Glossary search ──
+  function filterGloss() {
+    const q = document.getElementById('glossSearch').value.toLowerCase();
+    document.querySelectorAll('.glossary-item').forEach(el => {
+      const text = el.dataset.term + ' ' + el.textContent.toLowerCase();
+      el.classList.toggle('hidden', !text.includes(q));
+    });
+  }
+
+  // ── Animate progress bars on scroll ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.prog-fill').forEach(bar => {
+          bar.style.width = bar.getAttribute('data-w') || bar.style.width;
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.progress-wrap').forEach(w => observer.observe(w));
+</script>
+</body>
+</html>
